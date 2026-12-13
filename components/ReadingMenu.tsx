@@ -8,6 +8,7 @@ import {
   guideLinks,
   guidesIndexLink,
   offTheBriefLink,
+  practiceNotesLink,
   reelsLink,
 } from "@/lib/reading-menu";
 
@@ -64,6 +65,7 @@ export function ReadingLinks({
   return (
     <div className="flex flex-col gap-s3">
       <Item href={offTheBriefLink.href} label={offTheBriefLink.label} onNavigate={onNavigate} tone={tone} />
+      <Item href={practiceNotesLink.href} label={practiceNotesLink.label} onNavigate={onNavigate} tone={tone} />
       <Item href={reelsLink.href} label={reelsLink.label} onNavigate={onNavigate} tone={tone} />
       <div>
         <p className={labelClass}>Articles</p>
@@ -99,6 +101,7 @@ export default function ReadingMenu() {
   const menuId = useId();
   const sectionActive =
     current(pathname, offTheBriefLink.href) ||
+    current(pathname, practiceNotesLink.href) ||
     current(pathname, reelsLink.href) ||
     current(pathname, guidesIndexLink.href) ||
     articleLinks.some((link) => current(pathname, link.href));
