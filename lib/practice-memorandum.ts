@@ -90,15 +90,6 @@ const memoranda: readonly PracticeMemorandum[] = [
           "Indian courts rarely enforce non-compete clauses after a senior leader leaves, and society-run hospitals cannot be bought like ordinary companies.",
         role: "We structured clean IP ownership and settlement terms on a senior aerospace exit, advised an expanding mechanical engineer on governance and IP, and guided investors taking over a society-run hospital in Delhi.",
       },
-      {
-        id: "disputes-reputation",
-        kicker: "Matter 05 · Disputes & Reputation",
-        client: "Senior media principal & corporate litigants",
-        title: "Stopping reputational damage early",
-        issue:
-          "False stories online and urgent commercial disputes can cause lasting harm if the opening legal record is weak.",
-        role: "Alongside urgent High Court filings and appeals, we drafted and issued formal defamation and privacy notices to multiple publishers under India's IT Rules to contain the damage early.",
-      },
     ],
   },
 ];
