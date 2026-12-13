@@ -1,6 +1,12 @@
 import type { MetadataRoute } from "next";
 import { getGuides, guidesIndexUrl, guidesPublishedOn, guideUrl } from "@/lib/guides";
 import { getAllOpportunityAtlasArticles, siteUrl } from "@/lib/opportunity-atlas";
+import {
+  getLatestPracticeMemorandum,
+  listPracticeMemoranda,
+  memorandumCanonicalPath,
+  practiceMemorandumPath,
+} from "@/lib/practice-memorandum";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -98,5 +104,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   ];
 
-  return [...staticRoutes, ...articleRoutes, ...guideRoutes];
+  const practiceEditions = listPracticeMemoranda();
+  const latestPracticeEdition = getLatestPracticeMemorandum();
+  const practiceRoutes: MetadataRoute.Sitemap = [
+    {
+      url: `${siteUrl}${practiceMemorandumPath}`,
+      lastModified: new Date(latestPracticeEdition.publishedOn),
+      changeFrequency: "monthly",
+      priority: 0.75,
+    },
+    ...practiceEditions
+      .filter((edition) => edition.slug !== latestPracticeEdition.slug)
+      .map((edition) => ({
+        url: `${siteUrl}${memorandumCanonicalPath(edition)}`,
+        lastModified: new Date(edition.publishedOn),
+        changeFrequency: "yearly" as const,
+        priority: 0.6,
+      })),
+  ];
+
+  return [...staticRoutes, ...articleRoutes, ...guideRoutes, ...practiceRoutes];
 }

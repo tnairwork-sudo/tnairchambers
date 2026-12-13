@@ -14,6 +14,11 @@ export const offTheBriefLink = {
   label: "Off the Brief",
 } as const;
 
+export const practiceNotesLink = {
+  href: "/practice-memorandum",
+  label: "Selected Matters",
+} as const;
+
 export const guidesIndexLink = {
   href: "/guides",
   label: "Guides",

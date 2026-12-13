@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Wordmark from "@/components/Wordmark";
+import { practiceNotesLink } from "@/lib/reading-menu";
 import {
   firmInstagram,
   officeEmail,
@@ -78,6 +79,14 @@ export default function Footer() {
                   className="text-base text-parchment-dim hover:text-parchment transition-colors duration-200"
                 >
                   Off the Brief
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href={practiceNotesLink.href}
+                  className="text-base text-parchment-dim hover:text-parchment transition-colors duration-200"
+                >
+                  {practiceNotesLink.label}
                 </Link>
               </li>
               <li>
