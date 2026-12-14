@@ -639,6 +639,12 @@ export default function Home() {
                 </Link>
               ))}
             </div>
+            <Link
+              href="/cross-border-structuring#handbooks"
+              className="mt-s6 inline-flex min-h-12 items-center text-base text-parchment-dim underline decoration-antique underline-offset-4"
+            >
+              Luxembourg and Delaware handbooks
+            </Link>
           </section>
 
           {/* ── CTA ──────────────────────────────────────────────── */}
