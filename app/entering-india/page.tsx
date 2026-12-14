@@ -115,6 +115,10 @@ export default function EnteringIndiaPage() {
       ctaHeadline="A separate team handles business expansion."
       ctaSubtext="The practice is in New Delhi, India."
       schemaJson={JSON.stringify(schema)}
+      companionLinks={[
+        { href: "/delaware-company-formation", label: "Delaware company formation" },
+        { href: "/luxembourg-company-formation", label: "Luxembourg company formation" },
+      ]}
     />
     </>
   );

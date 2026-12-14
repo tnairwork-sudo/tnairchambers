@@ -41,6 +41,8 @@ export default function Footer() {
                 { href: "/scomet", label: "SCOMET Cell" },
                 { href: "/space-aerospace-defence", label: "Space, Aerospace and Defence" },
                 { href: "/cross-border-structuring", label: "Cross-border Structuring" },
+                { href: "/delaware-company-formation", label: "Delaware Company Formation" },
+                { href: "/luxembourg-company-formation", label: "Luxembourg Company Formation" },
               ].map((item) => (
                 <li key={item.href}>
                   <Link
