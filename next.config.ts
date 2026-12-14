@@ -1,4 +1,4 @@
-// Redeploy marker. The portrait production deployment failed in the same second it was created. This source already passes next build.
+// Redeploy marker. The formation-pages production deployment failed in the same second it was created. npm ci and next build already succeed. No runtime change.
 import type { NextConfig } from "next";
 
 const firmProfilePdfPath = "/profile/Nair-and-Co-Firm-Profile.pdf";
