@@ -6,6 +6,7 @@ export const primaryLinks = [
   { href: "/employers", label: "Employers" },
   { href: "/scomet", label: "SCOMET Cell" },
   { href: "/space-aerospace-defence", label: "Space & Defence" },
+  { href: "/cross-border-structuring", label: "Cross-border" },
   { href: "/opportunity-atlas", label: "Opportunity Atlas" },
 ] as const;
 

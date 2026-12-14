@@ -40,6 +40,7 @@ export default function Footer() {
                 { href: "/employers", label: "International Employers" },
                 { href: "/scomet", label: "SCOMET Cell" },
                 { href: "/space-aerospace-defence", label: "Space, Aerospace and Defence" },
+                { href: "/cross-border-structuring", label: "Cross-border Structuring" },
               ].map((item) => (
                 <li key={item.href}>
                   <Link

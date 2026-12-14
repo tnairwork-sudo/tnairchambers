@@ -50,17 +50,17 @@ export default function Nav() {
         onDark ? "nav-on-dark" : ""
       }`}
     >
-      <nav className="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between gap-s3 px-s3 md:px-s5 xl:px-s6">
+      <nav className="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between gap-s2 px-s3 md:px-s4 xl:px-s3 min-[1440px]:gap-s3 min-[1440px]:px-s6">
         <Link href="/" className={`flex shrink-0 items-center transition-opacity duration-200 hover:opacity-75 ${icon}`}>
           <Wordmark className={`text-[1.55rem] ${mark}`} />
         </Link>
 
-        <div className="hidden xl:flex items-center gap-x-s1 2xl:gap-x-s2">
+        <div className="hidden xl:flex items-center gap-x-1 min-[1440px]:gap-x-s1 2xl:gap-x-s2">
           {primaryLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className={`nav-link whitespace-nowrap !tracking-[0.06em] ${
+              className={`nav-link whitespace-nowrap !text-[11px] !tracking-[0.04em] min-[1440px]:!text-xs min-[1440px]:!tracking-[0.06em] ${
                 pathname === link.href || pathname.startsWith(`${link.href}/`)
                   ? `underline decoration-accent underline-offset-4 ${onDark ? "" : "text-parchment"}`
                   : ""
