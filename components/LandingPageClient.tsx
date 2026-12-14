@@ -33,6 +33,7 @@ export interface LandingPageClientProps {
   gradientStyle?: React.CSSProperties;
   schemaJson: string;
   relatedNotes?: { href: string; label: string }[];
+  companionLinks?: { href: string; label: string }[];
 }
 
 export default function LandingPageClient({
@@ -52,6 +53,7 @@ export default function LandingPageClient({
   gradientStyle,
   schemaJson,
   relatedNotes,
+  companionLinks,
 }: LandingPageClientProps) {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -285,6 +287,27 @@ export default function LandingPageClient({
                     className="text-parchment underline decoration-accent underline-offset-4"
                   >
                     {note.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+
+        {companionLinks && companionLinks.length > 0 ? (
+          <section className="container-site pb-s7 md:pb-s8">
+            <div className="kicker mb-8">
+              <div className="gold-rule" />
+              <span className="label">Overseas company formation</span>
+            </div>
+            <ul className="max-w-3xl space-y-3">
+              {companionLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="inline-flex min-h-12 items-center text-parchment underline decoration-accent underline-offset-4"
+                  >
+                    {link.label}
                   </Link>
                 </li>
               ))}

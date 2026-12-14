@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getGuides, guidesIndexUrl, guidesPublishedOn, guideUrl } from "@/lib/guides";
 import { getAllOpportunityAtlasArticles, siteUrl } from "@/lib/opportunity-atlas";
+import { formationPublished, handbookPdfs } from "@/lib/formation-seo";
 import {
   getLatestPracticeMemorandum,
   listPracticeMemoranda,
@@ -64,6 +65,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.9,
     },
+    {
+      url: `${siteUrl}/delaware-company-formation`,
+      lastModified: formationPublished,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: `${siteUrl}/luxembourg-company-formation`,
+      lastModified: formationPublished,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    ...handbookPdfs.map((path) => ({
+      url: `${siteUrl}${path}`,
+      lastModified: formationPublished,
+      changeFrequency: "yearly" as const,
+      priority: 0.5,
+    })),
     {
       url: `${siteUrl}/reels`,
       lastModified: new Date(),
